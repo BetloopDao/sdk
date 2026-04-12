@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Betloop Dashboard</title>
+</head>
+<body>
+  <h1>Betloop Dashboard</h1>
+
+  <button onclick="runLoop()">Run Loop</button>
+  <button onclick="getCounter()">Get Counter</button>
+
+  <p id="output"></p>
+
+  <script>
+    async function runLoop() {
+      const res = await fetch("http://localhost:3000/run-loop", {
+        method: "POST"
+      });
+      const data = await res.json();
+      document.getElementById("output").innerText = JSON.stringify(data);
+    }
+
+    async function getCounter() {
+      const res = await fetch("http://localhost:3000/counter");
+      const data = await res.json();
+      document.getElementById("output").innerText = "Counter: " + data.counter;
+    }
+  </script>
+</body>
+</html>
